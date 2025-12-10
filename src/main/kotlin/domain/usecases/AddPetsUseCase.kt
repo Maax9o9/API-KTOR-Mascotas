@@ -1,8 +1,8 @@
 package domain.usecases
 
+import PetRepository
 import data.models.Pet
-import domain.interfaces.IPetRepository
 
-class AddPetUseCase(private val repo: IPetRepository) {
+class AddPetUseCase(private val repo: PetRepository) {
     suspend operator fun invoke(pet: Pet) = repo.add(pet)
 }
